@@ -1,0 +1,232 @@
+/* Выцветший полароид-стиль для variants/polaroid.html */
+.polaroid-page{
+  --green:#6d7a66;
+  --green-dark:#4f574c;
+  --green-soft:#8f9a88;
+  --cream:#f3eee4;
+  --cream-deep:#e5ddd0;
+  --paper:#fffaf2;
+  --blush:#e4d4cc;
+  --rose:#c4a8a2;
+  --pink:#ceb3b0;
+  --wine:#7a4e58;
+  --wine-deep:#5c3a42;
+  --ink:#3b3530;
+  --muted:#8a8278;
+  --line:#e4dbd0;
+  --white:#fffdf8;
+  --polaroid:#fffaf3;
+  --tape:rgba(210,196,168,.72);
+  color:var(--ink);
+  background-color:var(--cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 50% 0%,rgba(80,60,40,.04),transparent 55%);
+  background-size:180px 180px,auto;
+  overflow-x:clip;
+}
+.polaroid-page img{
+  filter:saturate(.74) contrast(.93) brightness(1.05) sepia(.1);
+}
+.polaroid-page .logo img{filter:saturate(.86) contrast(.97) brightness(1.03) sepia(.05)}
+
+/* лёгкая виньетка и зерно на фото в рамках */
+.polaroid-page .ph{position:relative;overflow:hidden}
+.polaroid-page .ph::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  box-shadow:inset 0 0 48px rgba(50,36,24,.22);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.45'/%3E%3C/svg%3E");
+  background-size:120px 120px;
+  mix-blend-mode:overlay;opacity:.28;
+}
+
+.polaroid-page header{background:rgba(243,238,228,.92);border-bottom-color:var(--line)}
+.polaroid-page .btn{background:var(--green);min-height:44px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.polaroid-page .btn:hover{background:var(--green-dark)}
+.polaroid-page .btn.ghost{color:var(--green-dark);border-color:var(--green-soft);background:transparent}
+.polaroid-page .btn.ghost:hover{background:var(--green);color:var(--white)}
+.polaroid-page .nav-toggle{width:44px;height:44px}
+.polaroid-page .eyebrow-plain{
+  font-family:Manrope,system-ui,sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--wine);margin-bottom:8px;
+}
+
+/* Герой: крупный полароид и два сзади */
+.polaroid-page .hero-polaroid{
+  display:flex;flex-direction:column;
+  height:calc(100svh - 70px);max-height:calc(100dvh - 70px);
+  padding:8px 14px 16px;margin:0;max-width:none;gap:0;
+  background:transparent;overflow:hidden;
+}
+.polaroid-page .hero-stack{
+  flex:1 1 auto;min-height:0;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  width:100%;
+}
+.polaroid-page .polaroid{
+  background:var(--polaroid);
+  padding:9px 9px 0;
+  box-shadow:0 14px 32px rgba(50,36,24,.14),0 0 0 1px rgba(50,36,24,.04);
+  display:flex;flex-direction:column;
+}
+.polaroid-page .polaroid .ph{flex:1 1 auto;min-height:0;aspect-ratio:auto;border-radius:1px}
+.polaroid-page .polaroid .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid-page .polaroid .cap{
+  flex:none;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Great Vibes",cursive;font-size:22px;color:var(--wine);
+}
+.polaroid-page .polaroid.back{
+  position:absolute;width:52%;z-index:1;
+  padding:7px 7px 0;
+}
+.polaroid-page .polaroid.back .cap{height:22px;font-size:0}
+.polaroid-page .polaroid.back .ph{aspect-ratio:3/4}
+.polaroid-page .polaroid.back.a{left:0;top:14%;transform:rotate(-8.5deg)}
+.polaroid-page .polaroid.back.b{right:0;top:8%;transform:rotate(7.5deg)}
+.polaroid-page .polaroid.back.b .ph img{object-position:30% 35%}
+.polaroid-page .polaroid.back.a .ph img{object-position:center 40%}
+.polaroid-page .polaroid.main{
+  position:relative;z-index:2;
+  width:88%;
+  height:100%;
+  max-height:100%;
+  transform:rotate(-2.2deg);
+  transform-origin:center center;
+}
+.polaroid-page .polaroid.main .ph img{object-position:center 28%}
+.polaroid-page .hero-card{flex:none;padding:12px 6px 0;text-align:center}
+.polaroid-page .hero-card h1{font-size:28px;color:var(--ink);margin:0 auto;max-width:16ch;line-height:1.15}
+.polaroid-page .hero-card p{color:var(--muted);margin:8px auto 14px;font-size:15px;max-width:36em}
+.polaroid-page .hero-actions{justify-content:center;gap:10px}
+
+/* Каталог — маленькие полароиды */
+.polaroid-page .sec-t{font-size:32px}
+.polaroid-page .grid{gap:22px 16px;padding:8px 4px 4px}
+.polaroid-page .card{
+  background:transparent;box-shadow:none;
+  border-radius:0;overflow:visible;padding:0;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.polaroid-page .card .pola-sheet{
+  background:var(--polaroid);
+  border-radius:2px;padding:8px 8px 0;
+  box-shadow:0 10px 24px rgba(50,36,24,.12),0 0 0 1px rgba(50,36,24,.04);
+}
+.polaroid-page .card:nth-child(4n+1){transform:rotate(-1.7deg)}
+.polaroid-page .card:nth-child(4n+2){transform:rotate(1.5deg)}
+.polaroid-page .card:nth-child(4n+3){transform:rotate(.8deg)}
+.polaroid-page .card:nth-child(4n+4){transform:rotate(-1.1deg)}
+.polaroid-page .card:nth-child(3)::before,
+.polaroid-page .card:nth-child(1)::before{
+  content:"";position:absolute;z-index:2;
+  top:-7px;left:50%;width:44px;height:15px;
+  background:var(--tape);
+  transform:translateX(-50%) rotate(-6deg);
+  box-shadow:0 1px 2px rgba(50,36,24,.12);
+}
+.polaroid-page .card:nth-child(3)::before{transform:translateX(-40%) rotate(7deg);width:38px}
+.polaroid-page .card .ph{aspect-ratio:1;border-radius:1px;box-shadow:none}
+.polaroid-page .card .b{padding:8px 4px 12px;text-align:center;gap:2px}
+.polaroid-page .card h3{font-size:16px;font-weight:600;line-height:1.2}
+.polaroid-page .card .d{display:none}
+.polaroid-page .card .pr{font-weight:600;color:var(--wine);font-size:15px;margin:2px 0 0}
+.polaroid-page .card > .btn{width:100%;min-height:44px;padding:10px 12px;font-size:13px;border-radius:40px;margin-top:10px}
+
+/* Шаги */
+.polaroid-page .step{background:var(--paper);box-shadow:0 6px 18px rgba(50,36,24,.06)}
+.polaroid-page .step b{color:var(--green-soft)}
+
+/* Свадебный блок — полароиды */
+.polaroid-page .feat{gap:28px;padding:8px 8px 0}
+.polaroid-page .feat .it{
+  background:transparent;box-shadow:none;border-radius:0;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;
+}
+.polaroid-page .feat .pola{
+  width:86%;max-width:420px;
+  background:var(--polaroid);
+  padding:9px 9px 0;
+  box-shadow:0 12px 28px rgba(50,36,24,.13),0 0 0 1px rgba(50,36,24,.04);
+  display:flex;flex-direction:column;
+}
+.polaroid-page .feat .it:nth-child(odd) .pola{transform:rotate(-1.8deg)}
+.polaroid-page .feat .it:nth-child(even) .pola{transform:rotate(1.6deg)}
+.polaroid-page .feat .pola .ph{aspect-ratio:4/5;border-radius:1px}
+.polaroid-page .feat .pola .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid-page .feat .pola .cap{
+  height:44px;display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);
+}
+.polaroid-page .feat .it .t{padding:14px 8px 0;text-align:center;max-width:36em}
+.polaroid-page .feat .t .btn{min-height:44px}
+
+/* Лента постов — полароиды */
+.polaroid-page .ig-feed{gap:20px 14px;padding:8px 2px}
+.polaroid-page .ig-item{
+  background:var(--polaroid);
+  aspect-ratio:auto;
+  border-radius:2px;overflow:visible;
+  color:var(--ink);
+  padding:7px 7px 0;
+  box-shadow:0 10px 22px rgba(50,36,24,.12),0 0 0 1px rgba(50,36,24,.04);
+  display:flex;flex-direction:column;
+}
+.polaroid-page .ig-item:nth-child(odd){transform:rotate(-1.4deg)}
+.polaroid-page .ig-item:nth-child(even){transform:rotate(1.3deg)}
+.polaroid-page .ig-item img{aspect-ratio:1;width:100%;height:auto;border-radius:1px;position:relative;z-index:0}
+.polaroid-page .ig-item span{
+  position:static;
+  background:none;color:var(--ink);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:14px;font-weight:600;text-align:center;
+  padding:10px 4px 12px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+  line-height:1.25;
+}
+
+/* Доставка */
+.polaroid-page .deliv{
+  background:var(--paper);
+  box-shadow:0 8px 22px rgba(50,36,24,.07);
+  border:1px solid var(--line);
+}
+
+/* Подвал */
+.polaroid-page footer{background:var(--green-dark);color:#e8e0d4}
+.polaroid-page footer .logo-sub{color:#c9c3b4}
+.polaroid-page footer a{min-height:44px;display:inline-flex;align-items:center}
+.polaroid-page .ct a{
+  min-height:44px;padding:10px 14px;font-size:13px;
+  display:inline-flex;align-items:center;background:var(--green);
+}
+
+.polaroid-page .catalog-more .btn{min-height:44px}
+
+@media(min-width:760px){
+  .polaroid-page .hero-polaroid{
+    display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+    height:auto;max-height:none;min-height:calc(100vh - 70px);
+    padding:40px 24px 56px;max-width:1180px;margin:0 auto;gap:36px;
+    overflow:visible;
+  }
+  .polaroid-page .hero-stack{width:100%;min-height:520px;height:min(68vh,640px)}
+  .polaroid-page .polaroid.main{width:80%;height:100%}
+  .polaroid-page .polaroid.back{width:56%}
+  .polaroid-page .polaroid.back.a{left:-2%}
+  .polaroid-page .polaroid.back.b{right:-2%}
+  .polaroid-page .hero-card{text-align:left;padding:0}
+  .polaroid-page .hero-card h1{font-size:52px;margin:0;max-width:18ch}
+  .polaroid-page .hero-actions{justify-content:flex-start}
+  .polaroid-page .grid{grid-template-columns:repeat(4,1fr);gap:28px 22px}
+  .polaroid-page .feat{grid-template-columns:repeat(3,1fr);align-items:start}
+  .polaroid-page .feat .pola{width:100%}
+  .polaroid-page .ig-feed{grid-template-columns:repeat(3,1fr);gap:28px 22px}
+}
+@media(min-width:1024px){
+  .polaroid-page .hero-card h1{font-size:58px}
+  .polaroid-page .ig-feed{grid-template-columns:repeat(6,1fr)}
+}
