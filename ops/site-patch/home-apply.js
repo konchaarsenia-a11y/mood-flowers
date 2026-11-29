@@ -13,7 +13,7 @@ if(hero&&H.hero){
  var ey=hero.querySelector('.eyebrow');if(ey&&H.hero.eyebrow!=null)ey.textContent=H.hero.eyebrow;
  var h1=hero.querySelector('h1');if(h1&&H.hero.h)h1.textContent=H.hero.h;
  var p=hero.querySelector('p');if(p&&H.hero.t)p.textContent=H.hero.t;
- var img=hero.querySelector('.ph img');if(img&&H.hero.img){img.src=H.hero.img;img.alt=H.hero.h||''}
+ var img=hero.querySelector('.polaroid.main .ph img')||hero.querySelector('.ph img');if(img&&H.hero.img){img.src=H.hero.img;img.alt=H.hero.h||''}
  var acts=hero.querySelector('.hero-actions');
  if(acts&&H.hero.btns&&H.hero.btns.length){
   acts.innerHTML=H.hero.btns.filter(function(b){return b&&b.n}).map(function(b,i){
@@ -47,7 +47,7 @@ var feat=document.querySelector('#wedding .feat');
 if(feat&&H.feats){
  feat.innerHTML=H.feats.filter(function(c){return c.on!==false}).map(function(c){
   var src=c.img||'';if(src&&!/^(data:|https?:|\/|img\/)/.test(src))src='img/'+src;
-  return '<div class="it"><div class="ph"><img src="'+e(src)+'" alt=""></div><div class="t"><h3>'+e(c.n)+'</h3><p>'+e(c.t||'')+'</p><button class="btn" type="button" onclick="openOrder(\''+e(c.order||c.n)+'\')">'+e(c.btn||'Заказать')+'</button></div></div>';
+  return '<div class="it"><div class="pola"><div class="ph"><img src="'+e(src)+'" alt=""></div><div class="cap">'+e(c.n)+'</div></div><div class="t"><p>'+e(c.t||'')+'</p><button class="btn" type="button" onclick="openOrder(\''+e(c.order||c.n)+'\')">'+e(c.btn||'Заказать')+'</button></div></div>';
  }).join('');
 }
 

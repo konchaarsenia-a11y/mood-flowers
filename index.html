@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="img/ig/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/ig/apple-touch-icon.png">
-  <meta name="theme-color" content="#52664A">
+  <meta name="theme-color" content="#5C6B52">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -30,12 +30,25 @@
   </div>
 </header>
 
-<div class="hero hero-shop">
-  <div class="ph"><img src="img/ig/shop-hero.jpg" alt="Витрина цветочной мастерской Flowers Mood: свежие цветы на полках"></div>
-  <div class="wrap hero-copy">
+<div class="hero hero-polaroid">
+  <div class="hero-stack">
+    <div class="polaroid main">
+      <div class="ph"><img src="img/ig/shop-interior.jpg" alt="Интерьер мастерской Flowers Mood: зелёная стена с круглым логотипом и оливковый диван"></div>
+      <div class="cap">Flowers Mood</div>
+    </div>
+    <div class="polaroid back a" aria-hidden="true">
+      <div class="ph"><img src="img/ig/shop-hero.jpg" alt=""></div>
+      <div class="cap"></div>
+    </div>
+    <div class="polaroid back b" aria-hidden="true">
+      <div class="ph"><img src="img/ig/shop-bouquet.jpg" alt=""></div>
+      <div class="cap"></div>
+    </div>
+  </div>
+  <div class="hero-card">
     <div class="eyebrow">цветочная мастерская</div>
     <h1>Букеты с настроением и доставкой по Минску</h1>
-    <p>Собираем авторские букеты из свежих цветов к любому поводу: день рождения, свидание, «просто так». Выберите букет, дату и время, остальное сделаем мы.</p>
+    <p>Авторские букеты к дню рождения, свиданию или «просто так». Выберите букет, дату и время — остальное сделаем мы.</p>
     <div class="hero-actions">
       <a class="btn" href="catalog.html">Выбрать букет</a>
       <a class="btn ghost" href="#wedding">Свадьба и предзаказ</a>
@@ -69,9 +82,18 @@
     <h2 class="sec-t">Свадебная флористика и предзаказ</h2>
     <p class="sec-s">Букеты невесты, оформление и заранее забронированные букеты к праздникам</p>
     <div class="feat">
-      <div class="it"><div class="ph"><img src="img/ig/post6_svadebny_sezon.jpg" alt="Свадебный сезон"></div><div class="t"><h3>Свадебный сезон</h3><p>Букет невесты, бутоньерки и флористика для вашего дня.</p><button class="btn" type="button" onclick="openOrder('Свадебная флористика (консультация)')">Обсудить свадьбу</button></div></div>
-      <div class="it"><div class="ph"><img src="img/ig/post5_svadba_reel.jpg" alt="Свадебная флористика"></div><div class="t"><h3>Букет невесты</h3><p>Белая эустома, зелень и мягкий свет — собираем букет и оформление под ваш день.</p><button class="btn" type="button" onclick="openOrder('Букет невесты (консультация)')">Обсудить букет</button></div></div>
-      <div class="it"><div class="ph"><img src="img/ig/post4_noty_oseni.jpg" alt="Ноты осени"></div><div class="t"><h3>Ноты осени</h3><p>Сезонные композиции и корзины в тёплых осенних оттенках.</p><button class="btn" type="button" onclick="openOrder('Осенняя композиция')">Заказать</button></div></div>
+      <div class="it">
+        <div class="pola"><div class="ph"><img src="img/ig/post6_svadebny_sezon.jpg" alt="Свадебный сезон"></div><div class="cap">Свадебный сезон</div></div>
+        <div class="t"><p>Букет невесты, бутоньерки и флористика для вашего дня.</p><button class="btn" type="button" onclick="openOrder('Свадебная флористика (консультация)')">Обсудить свадьбу</button></div>
+      </div>
+      <div class="it">
+        <div class="pola"><div class="ph"><img src="img/ig/post5_svadba_reel.jpg" alt="Свадебная флористика"></div><div class="cap">Букет невесты</div></div>
+        <div class="t"><p>Белая эустома, зелень и мягкий свет — собираем букет и оформление под ваш день.</p><button class="btn" type="button" onclick="openOrder('Букет невесты (консультация)')">Обсудить букет</button></div>
+      </div>
+      <div class="it">
+        <div class="pola"><div class="ph"><img src="img/ig/post4_noty_oseni.jpg" alt="Ноты осени"></div><div class="cap">Ноты осени</div></div>
+        <div class="t"><p>Сезонные композиции и корзины в тёплых осенних оттенках.</p><button class="btn" type="button" onclick="openOrder('Осенняя композиция')">Заказать</button></div>
+      </div>
     </div>
     <p class="catalog-more"><button class="btn ghost" type="button" onclick="openOrder('Предзаказ букета')">Оформить предзаказ к празднику</button></p>
   </div>

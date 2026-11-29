@@ -30,8 +30,26 @@ function cardHTML(bouquet) {
     '<button class="btn" type="button" data-order="' + esc(order) + '">Заказать</button></div></div>';
 }
 
+function stylizePolaroidCards(root) {
+  (root || document).querySelectorAll(".card").forEach((card) => {
+    if (card.dataset.pola) return;
+    const ph = card.querySelector(".ph");
+    const body = card.querySelector(".b");
+    const btn = card.querySelector(".btn");
+    if (!ph || !body) return;
+    const sheet = document.createElement("div");
+    sheet.className = "pola-sheet";
+    card.insertBefore(sheet, card.firstChild);
+    sheet.appendChild(ph);
+    sheet.appendChild(body);
+    if (btn) card.appendChild(btn);
+    card.dataset.pola = "1";
+  });
+}
+
 function renderCards(list, root) {
   root.innerHTML = list.map(cardHTML).join("");
+  stylizePolaroidCards(root);
 }
 
 let currentFilter = "all";
@@ -179,3 +197,9 @@ document.addEventListener("keydown", (event) => {
 
 initNav();
 initCatalog();
+
+const homeGrid = document.getElementById("grid");
+if (homeGrid) {
+  stylizePolaroidCards(homeGrid);
+  new MutationObserver(() => stylizePolaroidCards(homeGrid)).observe(homeGrid, { childList: true, subtree: true });
+}
