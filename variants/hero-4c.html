@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант героя 4в — арочное окно с венком — Flowers Mood</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../img/ig/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../img/ig/apple-touch-icon.png">
+  <meta name="theme-color" content="#52664A">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="../index.html"><img src="../img/ig/logo.png" alt="Flowers Mood"><span class="logo-text"><span class="logo-name">Flowers Mood</span><span class="logo-sub">цветочная мастерская</span></span></a>
+    <nav id="site-nav" aria-label="Основная навигация">
+      <a href="../index.html" aria-current="page">Главная</a>
+      <a href="../catalog.html">Каталог</a>
+      <a href="../delivery.html">Доставка</a>
+      <a href="../contacts.html">Контакты</a>
+    </nav>
+    <div class="header-tools">
+      <a class="ig-link" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">@mood_flowers_minsk</a>
+      <a class="phone" href="tel:+375293757817">+375 29 375-78-17</a>
+      <button class="btn" type="button" onclick="openOrder()">Заказать</button>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero hero-frame hero-h4c">
+  <div class="frame">
+    <div class="window">
+      <div class="ph"><img src="../img/ig/shop-interior.jpg" alt="Интерьер мастерской Flowers Mood: зелёная стена с круглым логотипом и оливковый диван"></div>
+    <svg class="wreath" viewBox="0 0 200 250" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <g stroke="#52664A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9">
+        <path d="M10 200 C 9 130 18 28 100 11"/>
+        <path d="M190 200 C 191 130 182 28 100 11"/>
+      </g>
+      <g fill="#83927D">
+        <ellipse transform="rotate(-82 11 175)" cx="11" cy="175" rx="6.2" ry="2.7"/>
+        <ellipse transform="rotate(82 11 148)" cx="11" cy="148" rx="5.8" ry="2.6"/>
+        <ellipse transform="rotate(-78 13 122)" cx="13" cy="122" rx="6" ry="2.6"/>
+        <ellipse transform="rotate(70 18 96)" cx="18" cy="96" rx="5.8" ry="2.5"/>
+        <ellipse transform="rotate(-58 28 72)" cx="28" cy="72" rx="5.7" ry="2.5"/>
+        <ellipse transform="rotate(42 46 50)" cx="46" cy="50" rx="5.6" ry="2.4"/>
+        <ellipse transform="rotate(-28 68 32)" cx="68" cy="32" rx="5.4" ry="2.4"/>
+        <ellipse transform="rotate(14 86 20)" cx="86" cy="20" rx="5.2" ry="2.3"/>
+        <ellipse transform="rotate(82 189 175)" cx="189" cy="175" rx="6.2" ry="2.7"/>
+        <ellipse transform="rotate(-82 189 148)" cx="189" cy="148" rx="5.8" ry="2.6"/>
+        <ellipse transform="rotate(78 187 122)" cx="187" cy="122" rx="6" ry="2.6"/>
+        <ellipse transform="rotate(-70 182 96)" cx="182" cy="96" rx="5.8" ry="2.5"/>
+        <ellipse transform="rotate(58 172 72)" cx="172" cy="72" rx="5.7" ry="2.5"/>
+        <ellipse transform="rotate(-42 154 50)" cx="154" cy="50" rx="5.6" ry="2.4"/>
+        <ellipse transform="rotate(28 132 32)" cx="132" cy="32" rx="5.4" ry="2.4"/>
+        <ellipse transform="rotate(-14 114 20)" cx="114" cy="20" rx="5.2" ry="2.3"/>
+        <ellipse cx="100" cy="10" rx="2.4" ry="2.4" fill="#52664A"/>
+      </g>
+    </svg>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="eyebrow-plain">цветочная мастерская</div>
+    <h1>Букеты с настроением и доставкой по Минску</h1>
+    <p>Собираем авторские букеты из свежих цветов к любому поводу: день рождения, свидание, «просто так». Выберите букет, дату и время, остальное сделаем мы.</p>
+    <div class="hero-actions">
+      <a class="btn" href="../catalog.html">Выбрать букет</a>
+      <a class="btn ghost" href="#wedding">Свадьба и предзаказ</a>
+    </div>
+  </div>
+</div>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2 class="sec-t">Каталог букетов</h2>
+    <p class="sec-s">Актуальные букеты, цены указаны за готовую композицию</p>
+    <div class="grid grid-4" id="grid" data-limit="4"></div>
+    <p class="catalog-more"><a class="btn" href="../catalog.html">Смотреть весь каталог</a></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec-t">Как заказать</h2>
+    <p class="sec-s">Три простых шага</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Выберите букет</h3><p>В каталоге или пришлите свою идею, соберём индивидуально.</p></div>
+      <div class="step"><b>02</b><h3>Укажите дату и время</h3><p>Доставка по адресу или самовывоз, добавим открытку с вашим текстом.</p></div>
+      <div class="step"><b>03</b><h3>Получите подтверждение</h3><p>Заказ сразу приходит флористу, мы свяжемся с вами для уточнения.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="wedding">
+  <div class="wrap">
+    <h2 class="sec-t">Свадебная флористика и предзаказ</h2>
+    <p class="sec-s">Букеты невесты, оформление и заранее забронированные букеты к праздникам</p>
+    <div class="feat">
+      <div class="it"><div class="ph"><img src="../img/ig/post6_svadebny_sezon.jpg" alt="Свадебный сезон"></div><div class="t"><h3>Свадебный сезон</h3><p>Букет невесты, бутоньерки и флористика для вашего дня.</p><button class="btn" type="button" onclick="openOrder('Свадебная флористика (консультация)')">Обсудить свадьбу</button></div></div>
+      <div class="it"><div class="ph"><img src="../img/ig/post5_svadba_reel.jpg" alt="Свадебная флористика"></div><div class="t"><h3>Букет невесты</h3><p>Белая эустома, зелень и мягкий свет — собираем букет и оформление под ваш день.</p><button class="btn" type="button" onclick="openOrder('Букет невесты (консультация)')">Обсудить букет</button></div></div>
+      <div class="it"><div class="ph"><img src="../img/ig/post4_noty_oseni.jpg" alt="Ноты осени"></div><div class="t"><h3>Ноты осени</h3><p>Сезонные композиции и корзины в тёплых осенних оттенках.</p><button class="btn" type="button" onclick="openOrder('Осенняя композиция')">Заказать</button></div></div>
+    </div>
+    <p class="catalog-more"><button class="btn ghost" type="button" onclick="openOrder('Предзаказ букета')">Оформить предзаказ к празднику</button></p>
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="wrap">
+    <h2 class="sec-t">Сейчас в Instagram</h2>
+    <p class="sec-s">Фото и подписи из профиля <a href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">@mood_flowers_minsk</a></p>
+    <div class="ig-feed">
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post1_den_materi.jpg" alt="Букеты для вашей прекрасной мамы"><span>Букеты для вашей прекрасной мамы</span></a>
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post2_predzakaz.jpg" alt="Подборка букетов для наших мам"><span>Подборка букетов для наших мам</span></a>
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post3_osen.jpg" alt="Авторский букет Flowers Mood"><span>Авторский букет</span></a>
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post4_noty_oseni.jpg" alt="Ноты осени"><span>Ноты осени</span></a>
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post5_svadba_reel.jpg" alt="Свадебная флористика"><span>Свадебная флористика</span></a>
+      <a class="ig-item" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener"><img src="../img/ig/post6_svadebny_sezon.jpg" alt="Свадебный сезон"><span>Свадебный сезон</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="deliv">
+      <h2 class="sec-t">Доставка</h2>
+      <p class="sec-s">Доставка 15 BYN в пределах МКАД. Осуществляется в удобное вам время. Бесплатная доставка при заказе на сумму от 180 BYN.</p>
+      <p class="note">Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00</p>
+      <p class="catalog-more"><a class="btn" href="../delivery.html">Подробнее о доставке</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><img src="../img/ig/logo.png" alt="Flowers Mood"><span class="logo-text"><span class="logo-name">Flowers Mood</span><span class="logo-sub">цветочная мастерская</span></span></div>
+    <div class="cols">
+      <div>Instagram: <a href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">@mood_flowers_minsk</a><br><br>Самовывоз: Ольшевского, 13<br>ПН–СБ 9:00–21:00<br>ВС 10:00–21:00</div>
+      <div><a href="tel:+375293757817">+375 29 375-78-17</a><div class="ct"><a href="https://t.me/+375293757817" target="_blank">Telegram</a><a href="viber://chat?number=%2B375293757817">Viber</a><a href="https://wa.me/375293757817" target="_blank">WhatsApp</a></div></div>
+      <div><a href="tel:+375445940149">+375 44 594-01-49</a><div class="ct"><a href="https://t.me/+375445940149" target="_blank">Telegram</a><a href="viber://chat?number=%2B375445940149">Viber</a><a href="https://wa.me/375445940149" target="_blank">WhatsApp</a></div></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="m"><div class="box"><button class="x" type="button" onclick="closeOrder()">×</button>
+<form id="form"><h3>Оформление заказа</h3>
+<label>Букет</label><input id="bq" required>
+<div class="row"><div><label>Дата</label><input type="date" id="dt" required></div><div><label>Время</label><select required><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></div></div>
+<label>Получение</label><div class="radio"><label><input type="radio" name="dl" value="d" checked> Доставка</label><label><input type="radio" name="dl" value="p"> Самовывоз</label></div>
+<div id="zone"><label>Зона доставки</label><select name="zone"><option value="in">В пределах МКАД</option><option value="out">За пределами МКАД</option></select></div><p class="note" id="pick" style="display:none;margin-top:8px">Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00</p>
+<div id="addr"><label>Адрес доставки</label><input placeholder="Улица, дом, квартира"></div>
+<div class="row"><div><label>Ваше имя</label><input required></div><div><label>Телефон</label><input type="tel" required placeholder="+375"></div></div>
+<label>Текст открытки</label><textarea rows="2" placeholder="Необязательно"></textarea>
+<div class="sum" id="sum"></div><button class="btn" style="width:100%;margin-top:18px">Отправить заказ</button></form>
+<div class="ok" id="ok"><div class="ic">✿</div><h3>Заказ принят, мы свяжемся с вами</h3><p class="note">Спасибо! Флорист уже видит ваш заказ.</p>
+<div class="tg">✈ Заказ мгновенно приходит в Telegram магазина (в макете симуляция, данные никуда не отправляются)</div>
+<button class="btn ghost" type="button" style="margin-top:16px" onclick="closeOrder()">Закрыть</button></div></div></div>
+<script src="../assets/site.js"></script>
+<script>
+document.querySelectorAll('#grid img, .grid img').forEach(function(img){
+  var s = img.getAttribute('src') || '';
+  if (s.indexOf('img/') === 0) img.setAttribute('src', '../' + s);
+});
+new MutationObserver(function(){
+  document.querySelectorAll('#grid img, .grid img').forEach(function(img){
+    var s = img.getAttribute('src') || '';
+    if (s.indexOf('img/') === 0) img.setAttribute('src', '../' + s);
+  });
+}).observe(document.getElementById('grid') || document.body, {childList:true, subtree:true});
+</script>
+</body>
+</html>

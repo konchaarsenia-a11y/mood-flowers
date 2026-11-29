@@ -121,3 +121,103 @@
   .hero.hero-h4 .hero-actions{justify-content:flex-start}
   .hero.hero-h4 h1{margin:0;max-width:18ch}
 }
+
+/* Герой 4a–4e: та же идея (фото в фигурной рамке + текст на креме), разные формы */
+.hero.hero-frame{
+  display:flex;flex-direction:column;
+  height:calc(100svh - 70px);max-height:calc(100dvh - 70px);
+  padding:10px 16px 16px;margin:0;max-width:none;gap:0;
+  background:var(--cream);overflow:hidden;
+}
+.hero.hero-frame .hero-card{flex:none;padding:12px 4px 0;text-align:center}
+.hero.hero-frame h1{font-size:30px;color:var(--ink);margin:0 auto;max-width:16ch}
+.hero.hero-frame p{color:var(--muted);margin:8px auto 14px;font-size:15px;max-width:36em}
+.hero.hero-frame .hero-actions{justify-content:center}
+.hero.hero-frame .frame{
+  flex:1 1 auto;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+
+/* 4a — круг, как логотип */
+.hero.hero-h4a .ph{
+  height:100%;width:auto;aspect-ratio:1;max-width:100%;
+  border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 3px var(--green-soft),0 14px 32px rgba(47,42,38,.14);
+}
+.hero.hero-h4a .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+/* 4b — вертикальный овал / яйцо */
+.hero.hero-h4b .ph{
+  height:100%;width:auto;aspect-ratio:3/4;max-width:86%;
+  border-radius:50% 50% 50% 50%/40% 40% 52% 52%;
+  overflow:hidden;
+  box-shadow:0 16px 36px rgba(47,42,38,.14);
+}
+.hero.hero-h4b .ph img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+
+/* 4c — арочное окно с зелёной обводкой и веточками */
+.hero.hero-h4c .frame{padding:6px 10px 0}
+.hero.hero-h4c .window{
+  height:100%;width:auto;aspect-ratio:4/5;max-width:88%;
+  position:relative;
+}
+.hero.hero-h4c .ph{
+  width:100%;height:100%;
+  border-radius:50% 50% 16px 16px/30% 30% 16px 16px;
+  overflow:hidden;
+  border:2.5px solid var(--green);
+  box-shadow:0 14px 32px rgba(47,42,38,.12);
+}
+.hero.hero-h4c .ph img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.hero.hero-h4c .wreath{
+  position:absolute;left:-18px;right:-18px;top:-18px;bottom:-8px;
+  width:auto;height:auto;pointer-events:none;overflow:visible;
+}
+
+/* 4d — две арки разной высоты */
+.hero.hero-h4d .frame{align-items:flex-end;gap:10px;padding:4px 4px 0;justify-content:center}
+.hero.hero-h4d .ph{
+  overflow:hidden;
+  border-radius:50% 50% 14px 14px/28% 28% 14px 14px;
+  box-shadow:0 12px 28px rgba(47,42,38,.12);
+}
+.hero.hero-h4d .ph.tall{height:100%;width:52%}
+.hero.hero-h4d .ph.short{height:78%;width:42%}
+.hero.hero-h4d .ph img{width:100%;height:100%;object-fit:cover}
+.hero.hero-h4d .ph.tall img{object-position:center 28%}
+.hero.hero-h4d .ph.short img{object-position:center 40%}
+
+/* 4e — полароид с лёгким наклоном */
+.hero.hero-h4e .polaroid{
+  height:100%;max-width:86%;
+  background:var(--paper);
+  padding:10px 10px 0;
+  display:flex;flex-direction:column;
+  box-shadow:0 16px 36px rgba(47,42,38,.16),0 0 0 1px rgba(47,42,38,.04);
+  transform:rotate(-2.8deg);
+  transform-origin:center center;
+}
+.hero.hero-h4e .polaroid .ph{
+  flex:1 1 auto;min-height:0;border-radius:2px;overflow:hidden;aspect-ratio:auto;
+  box-shadow:none;
+}
+.hero.hero-h4e .polaroid .ph img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.hero.hero-h4e .polaroid .cap{
+  flex:none;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Great Vibes",cursive;font-size:22px;color:var(--wine);
+}
+
+@media(min-width:760px){
+  .hero.hero-frame{
+    height:auto;max-height:none;
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    padding:40px 20px 64px;max-width:1180px;margin:0 auto;gap:36px;
+  }
+  .hero.hero-frame .frame{height:min(70vh,640px)}
+  .hero.hero-frame .hero-card{text-align:left;padding:0}
+  .hero.hero-frame h1{font-size:52px;margin:0;max-width:18ch}
+  .hero.hero-frame .hero-actions{justify-content:flex-start}
+  .hero.hero-h4e .polaroid{transform:rotate(-2deg);max-width:92%}
+}
