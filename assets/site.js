@@ -24,7 +24,7 @@ function esc(value) {
 function cardHTML(bouquet) {
   const order = bouquet[1] + " — " + bouquet[3] + " BYN";
   return '<div class="card" data-p="' + bouquet[3] + '">' +
-    '<div class="ph"><img loading="lazy" src="img/' + bouquet[0] + '.jpg" alt="' + esc(bouquet[1]) + '"></div>' +
+    '<div class="ph"><img loading="lazy" src="img/ig/' + bouquet[0] + '.jpg" alt="' + esc(bouquet[1]) + '"></div>' +
     '<div class="b"><h3>' + esc(bouquet[1]) + '</h3><div class="d">' + esc(bouquet[2]) + '</div>' +
     '<div class="pr">' + bouquet[3] + ' BYN</div>' +
     '<button class="btn" type="button" data-order="' + esc(order) + '">Заказать</button></div></div>';
