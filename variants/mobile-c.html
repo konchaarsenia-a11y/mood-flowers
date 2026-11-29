@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мобильный вариант C — Flowers Mood</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../img/ig/apple-touch-icon.png">
+  <meta name="theme-color" content="#52664A">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="mobile-c">
+<header class="m-head">
+  <a class="m-logo" href="mobile-c.html"><img src="../img/ig/logo.png" alt=""><span class="logo-name">Flowers Mood</span></a>
+  <button class="m-burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="m-nav"><span></span><span></span><span></span></button>
+  <nav class="m-nav" id="m-nav">
+      <a href="mobile-a.html">Вариант A</a>
+      <a href="mobile-b.html">Вариант B</a>
+      <a href="mobile-c.html" aria-current="page">Вариант C</a>
+      <a href="../catalog.html">Каталог</a>
+      <a href="../delivery.html">Доставка</a>
+      <a href="../contacts.html">Контакты</a>
+      <a href="index.html">Все варианты</a>
+  </nav>
+</header>
+
+<div class="c-head">
+  <img class="ava" src="../img/ig/logo.png" alt="Flowers Mood">
+  <div class="c-meta">
+    <h1>mood_flowers_minsk</h1>
+    <p>цветочная мастерская · Минск</p>
+  </div>
+</div>
+<div class="c-bio">
+  Собираем авторские букеты с настроением. Доставка <strong>15 BYN</strong> в пределах МКАД, от <strong>180 BYN</strong> бесплатно. Самовывоз: Ольшевского, 13.
+</div>
+<div class="c-actions">
+  <button class="btn" type="button" onclick="openOrder()">Заказать</button>
+  <a class="btn ghost" href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">Instagram</a>
+</div>
+<div class="stories" aria-label="Поводы">
+  <a href="#feed"><span class="ring"><img src="../img/ig/dm_photo_1.jpg" alt=""></span>Букеты</a>
+  <a href="#svadba"><span class="ring"><img src="../img/ig/post6_svadebny_sezon.jpg" alt=""></span>Свадьба</a>
+  <a href="#osen"><span class="ring"><img src="../img/ig/post4_noty_oseni.jpg" alt=""></span>Сезон</a>
+  <a href="../delivery.html"><span class="ring"><img src="../img/ig/post3_osen.jpg" alt=""></span>Доставка</a>
+  <a href="../contacts.html"><span class="ring"><img src="../img/ig/logo.png" alt=""></span>Контакты</a>
+</div>
+
+<div id="feed">
+<article class="feed-item">
+  <div class="ph"><img src="../img/ig/dm_photo_1.jpg" alt="Нежность в розовом"></div>
+  <div class="feed-bar"><h3>Нежность в розовом</h3><div class="pr">130 BYN</div></div>
+  <p class="txt">Пионовидные розы, гвоздики, хризантемы и эустома в розовой упаковке</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375293757817" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375293757817">Viber</a>
+    <a href="https://wa.me/375293757817" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Нежность в розовом — 130 BYN">Заказать этот букет</button></div>
+</article>
+<article class="feed-item">
+  <div class="ph"><img src="../img/ig/post2_predzakaz.jpg" alt="Подборка для мам"></div>
+  <div class="feed-bar"><h3>Подборка для мам</h3><div class="pr">По запросу</div></div>
+  <p class="txt">Букеты для вашей прекрасной мамы — пишите номер, соберём под повод.</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375293757817" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375293757817">Viber</a>
+    <a href="https://wa.me/375293757817" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Подборка для мам">Заказать этот букет</button></div>
+</article>
+<article class="feed-item">
+  <div class="ph"><img src="../img/ig/dm_photo_7.jpg" alt="Французский шёлк"></div>
+  <div class="feed-bar"><h3>Французский шёлк</h3><div class="pr">115 BYN</div></div>
+  <p class="txt">Пудровые французские розы в крафте</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375445940149" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375445940149">Viber</a>
+    <a href="https://wa.me/375445940149" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Французский шёлк — 115 BYN">Заказать этот букет</button></div>
+</article>
+<article class="feed-item" id="osen">
+  <div class="ph"><img src="../img/ig/post4_noty_oseni.jpg" alt="Ноты осени"></div>
+  <div class="feed-bar"><h3>Ноты осени</h3><div class="pr">По запросу</div></div>
+  <p class="txt">Сезонные композиции и корзины в тёплых оттенках</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375293757817" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375293757817">Viber</a>
+    <a href="https://wa.me/375293757817" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Ноты осени">Заказать этот букет</button></div>
+</article>
+<article class="feed-item">
+  <div class="ph"><img src="../img/ig/dm_photo_5.jpg" alt="Классика страсти"></div>
+  <div class="feed-bar"><h3>Классика страсти</h3><div class="pr">100 BYN</div></div>
+  <p class="txt">Красные розы в крафтовой упаковке</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375445940149" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375445940149">Viber</a>
+    <a href="https://wa.me/375445940149" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Классика страсти — 100 BYN">Заказать этот букет</button></div>
+</article>
+<article class="feed-item" id="svadba">
+  <div class="ph"><img src="../img/ig/post6_svadebny_sezon.jpg" alt="Свадебный сезон"></div>
+  <div class="feed-bar"><h3>Свадебный сезон</h3><div class="pr">По запросу</div></div>
+  <p class="txt">Букет невесты, бутоньерки и флористика для вашего дня</p>
+  <div class="feed-msg">
+    <a href="https://t.me/+375293757817" target="_blank">Telegram</a>
+    <a href="viber://chat?number=%2B375293757817">Viber</a>
+    <a href="https://wa.me/375293757817" target="_blank">WhatsApp</a>
+  </div>
+  <div class="wrap" style="padding-top:8px"><button class="btn wide" type="button" data-order="Свадебный сезон">Заказать этот букет</button></div>
+</article>
+</div>
+
+<section class="sec" id="delivery">
+  <div class="wrap">
+    <div class="deliv">
+      <h2 class="sec-t">Как получить</h2>
+      <p>Доставка 15 BYN в пределах МКАД, от 180 BYN бесплатно. За МКАД — по договорённости с менеджером.</p>
+      <p class="note">Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00</p>
+    </div>
+  </div>
+</section>
+
+<footer class="m-foot">
+  <a class="m-logo" href="mobile-c.html"><img src="../img/ig/logo.png" alt=""><span class="logo-name">Flowers Mood</span></a>
+  <div class="cols">
+    <div><a href="tel:+375293757817">+375 29 375-78-17</a><div class="ct"><a href="https://t.me/+375293757817" target="_blank">Telegram</a><a href="viber://chat?number=%2B375293757817">Viber</a><a href="https://wa.me/375293757817" target="_blank">WhatsApp</a></div></div>
+    <div><a href="tel:+375445940149">+375 44 594-01-49</a></div>
+  </div>
+  <p style="margin-top:14px"><a href="index.html">Все варианты главной</a></p>
+</footer>
+
+<div class="m-orderbar"><button class="btn wide" type="button" onclick="openOrder()">Заказать букет</button></div>
+
+<div class="modal" id="m"><div class="box"><button class="x" type="button" onclick="closeOrder()" aria-label="Закрыть">×</button>
+<form id="form"><h3>Оформление заказа</h3>
+<label>Букет</label><input id="bq" required>
+<div class="row"><div><label>Дата</label><input type="date" id="dt" required></div><div><label>Время</label><select required><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></div></div>
+<label>Получение</label><div class="radio"><label><input type="radio" name="dl" value="d" checked> Доставка</label><label><input type="radio" name="dl" value="p"> Самовывоз</label></div>
+<div id="zone"><label>Зона доставки</label><select name="zone"><option value="in">В пределах МКАД</option><option value="out">За пределами МКАД</option></select></div><p class="note" id="pick" style="display:none;margin-top:8px">Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00</p>
+<div id="addr"><label>Адрес доставки</label><input placeholder="Улица, дом, квартира"></div>
+<div class="row"><div><label>Ваше имя</label><input required></div><div><label>Телефон</label><input type="tel" required placeholder="+375"></div></div>
+<label>Текст открытки</label><textarea rows="2" placeholder="Необязательно"></textarea>
+<div class="sum" id="sum"></div><button class="btn wide" style="margin-top:16px">Отправить заказ</button></form>
+<div class="ok" id="ok"><div class="ic">✿</div><h3>Заказ принят, мы свяжемся с вами</h3><p class="note">Спасибо! Флорист уже видит ваш заказ.</p>
+<div class="tg">✈ Заказ мгновенно приходит в Telegram магазина (в макете симуляция, данные никуда не отправляются)</div>
+<button class="btn ghost wide" type="button" style="margin-top:16px" onclick="closeOrder()">Закрыть</button></div></div></div>
+
+
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('#grid img, .carousel img').forEach(function(img){
+    var s = img.getAttribute('src') || '';
+    if (s.indexOf('img/') === 0) img.setAttribute('src', '../' + s);
+  });
+  var burger = document.querySelector('.m-burger');
+  var nav = document.getElementById('m-nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
+  }
+  var write = document.getElementById('write');
+  window.openWrite = function(){ if (write) write.classList.add('open'); };
+  window.closeWrite = function(){ if (write) write.classList.remove('open'); };
+  if (write) write.addEventListener('click', function(e){ if (e.target === write) closeWrite(); });
+})();
+</script>
+
+</body>
+</html>
