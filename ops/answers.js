@@ -539,9 +539,12 @@
     /* отчёты владелицы — первыми: популярные букеты, затем источники */
     var top = null;
     body.querySelectorAll('.panel h3').forEach(function (h3) { if (!top && h3.textContent.indexOf('Популярные букеты') == 0) top = h3.closest('.panel'); });
+    var kpis = body.querySelector('.kpis');
     if (top && grid) {
       grid.insertBefore(top, grid.firstChild);
       top.insertAdjacentHTML('afterend', html);
+      /* сводка (выручка, заказы…) — после двух нужных отчётов */
+      if (kpis) grid.parentNode.insertBefore(kpis, grid.nextSibling);
     } else if (grid) grid.insertAdjacentHTML('afterbegin', html); else body.insertAdjacentHTML('beforeend', html);
   }
 

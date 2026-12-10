@@ -167,3 +167,12 @@ a.btn.ghost{background:transparent;color:var(--green-dark);border:1px solid var(
 .of .acts{position:static!important;margin-left:0!important;margin-right:0!important;border-top:0;background:none;padding-left:0;padding-right:0}
 .of{padding-bottom:24px}
 .soon li button.lnk{min-height:44px!important}
+/* популярные букеты: заглушка фото почти пустая — прячем её, сумма справа от названия */
+#s-body .tp img[src*="photo-pending"]{display:none}
+@media (max-width:640px){
+ #s-body .tp{grid-template-columns:18px 1fr auto}
+ #s-body .tp>div{grid-column:2}
+ #s-body .tp em{grid-column:3;grid-row:1;align-self:start;text-align:right}
+}
+.src-row{grid-template-columns:minmax(96px,1.2fr) 2.4fr auto}
+.src-row>span{line-height:1.2}
