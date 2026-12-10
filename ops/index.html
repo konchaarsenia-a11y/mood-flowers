@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#52664A">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5C6B52">
 <link rel="icon" href="../img/ig/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/ig/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex,nofollow">
 <title>Операционка · Mood Flowers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ops.css?v=1">
+<link rel="stylesheet" href="ops.css?v=2"><link rel="stylesheet" href="answers.css?v=1">
 </head><body>
 <!-- Операционка Mood Flowers (на основе AI KVETKA): заказы/каталог/склад/статистика/главная.
      Данные только в localStorage этого браузера — общей базы и потока заказов с сайта пока нет. -->
@@ -21,13 +21,17 @@
  <symbol id="i-cat" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M12 5c0-2 3-3 3-1M12 11v10M12 16c-3 0-5-2-5-4 3 0 5 2 5 4zM12 18c3 0 5-2 5-4-3 0-5 2-5 4z"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10M10 20v-5h4v5"/></symbol>
  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/></symbol>
+ <symbol id="i-courier" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></symbol>
+ <symbol id="i-clients" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 14.4c1.8.6 3 2.2 3.4 4.6"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
  <symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5-9 5z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/></symbol>
 </defs></svg>
 <svg class="tw L"><use href="#sprig"/></svg><svg class="tw R"><use href="#sprig"/></svg>
 
 <header class="top">
  <a class="logo" href="#orders"><img id="ops-logo" src="../img/ig/logo.png" width="48" height="48" alt="Mood Flowers"><small>операционка</small></a><svg class="tws" aria-hidden="true"><use href="#sprig"/></svg>
- <nav class="tabs"><a href="#orders" data-t="orders"><svg class="ic"><use href="#i-orders"/></svg><span>Заказы</span></a><a href="#catalog" data-t="catalog"><svg class="ic"><use href="#i-cat"/></svg><span>Каталог</span></a><a href="#stock" data-t="stock"><svg class="ic"><use href="#i-stock"/></svg><span>Склад</span></a><a href="#home" data-t="home"><svg class="ic"><use href="#i-home"/></svg><span>Главная</span></a><a href="#stats" data-t="stats"><svg class="ic"><use href="#i-stats"/></svg><span>Статистика</span></a></nav>
+ <nav class="tabs"><a href="#orders" data-t="orders"><svg class="ic"><use href="#i-orders"/></svg><span>Заказы</span></a><a href="#catalog" data-t="catalog"><svg class="ic"><use href="#i-cat"/></svg><span>Каталог</span></a><a href="#courier" data-t="courier"><svg class="ic"><use href="#i-courier"/></svg><span>Курьер</span></a><a href="#clients" data-t="clients"><svg class="ic"><use href="#i-clients"/></svg><span>Клиенты</span></a><a href="#stats" data-t="stats"><svg class="ic"><use href="#i-stats"/></svg><span>Отчёты</span></a><a class="desk-only" href="#notify" data-t="notify"><svg class="ic"><use href="#i-bell"/></svg><span>Уведомления</span></a><a class="desk-only" href="#home" data-t="home"><svg class="ic"><use href="#i-home"/></svg><span>Главная</span></a><a class="mob-only" href="#more" data-t="more"><svg class="ic"><use href="#i-more"/></svg><span>Ещё</span></a></nav>
  <div class="role" id="role-sw" title="Демо-роли. Позже — вход через Telegram без пароля.">
   <button type="button" data-role="owner" class="on">Владелец</button>
   <button type="button" data-role="florist">Флорист</button>
@@ -37,7 +41,7 @@
 
 <main>
  <section id="v-orders" class="view">
-  <div class="head"><h1>Заказы</h1><p class="sub" id="o-sum"></p></div>
+  <div class="head head-row"><div><h1>Заказы</h1><p class="sub" id="o-sum"></p></div><button type="button" class="btn" id="o-new">＋ Новый заказ</button></div>
   <div class="filters" id="o-filters"></div>
   <div class="filters dates" id="o-dates"></div>
   <div class="tools"><input id="o-q" type="search" placeholder="Поиск: номер, имя, телефон"><select id="o-sort"><option value="when">По времени получения</option><option value="new">Сначала новые</option></select></div>
@@ -45,7 +49,7 @@
  </section>
 
  <section id="v-catalog" class="view" hidden>
-  <div class="head"><h1>Каталог</h1><p class="sub">Букеты витрины Mood Flowers (название, цена, фото). Правки — в этом браузере, затем «Скачать kat.js». Доставка 15 BYN в пределах МКАД, бесплатно от 180 BYN; за МКАД — по договорённости. Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00.</p></div>
+  <div class="head"><h1>Каталог</h1><p class="sub">Стартовый каталог по ответам владелицы: три букета и допы (открытка, конверт, растение в горшке — по запросу). Правки — в этом браузере, затем «Скачать kat.js». Доставка 20 BYN, минимальный заказ 50 BYN.</p></div>
   <div class="tools"><input id="k-q" type="search" placeholder="Поиск товара"><span class="grow"></span>
    <div class="seg" id="k-live"><button type="button" data-live="all" class="on">Все</button><button type="button" data-live="live">На сайте</button></div>
    <button class="btn ghost" type="button" id="k-new">＋ Добавить букет</button>
@@ -54,9 +58,9 @@
  </section>
 
  <section id="v-stats" class="view" hidden>
-  <div class="head"><h1>Статистика</h1></div>
-  <nav class="subtabs"><a href="#stats" data-s="m">Метрики</a><a href="#stats/cost" data-s="c">Себестоимость</a></nav>
-  <div id="s-m"><p class="sub">По заказам из этого браузера (дата оформления). Отменённые не входят в выручку и средний чек.</p>
+  <div class="head"><h1>Отчёты</h1></div>
+  <!-- подвкладка «Себестоимость» скрыта по ответу владелицы, код оставлен -->
+  <div id="s-m"><p class="sub">По заказам из этого браузера (дата оформления). Популярные букеты и источники заказов. Отменённые не входят в выручку и средний чек.</p>
    <div class="filters" id="s-per"></div><div id="s-body"></div></div>
   <div id="s-c" hidden><p class="sub">Внутренние данные (не в публичный kat.js). Цена на сайте — за готовый букет. Перенос — через ops-cost.json.</p>
    <div id="s-costv"></div></div>
@@ -72,12 +76,37 @@
   <div class="tools"><span class="grow"></span><button class="btn ghost" id="h-reset">Сбросить</button><button class="btn ghost" id="h-html">HTML-вставка</button><button class="btn" id="h-export">Скачать home.js</button></div>
   <div id="h-body"></div>
  </section>
+
+ <section id="v-courier" class="view" hidden>
+  <div class="head"><h1>Курьер</h1><p class="sub">Доставки на день: адрес, время, телефон получателя. «Доставлено» ставит статус «Выдан».</p></div>
+  <div id="cr-body"></div>
+ </section>
+
+ <section id="v-clients" class="view" hidden>
+  <div class="head"><h1>Клиенты</h1><p class="sub">База заказчиков по телефону: история заказов и важные даты. Напоминание «скоро дата» — за 14 дней.</p></div>
+  <div id="cl-body"></div>
+ </section>
+
+ <section id="v-notify" class="view" hidden>
+  <div class="head"><h1>Уведомления</h1><p class="sub">Новый заказ уходит в Telegram-бот. Бота пока нет — токен и chat_id оставлены плейсхолдерами.</p></div>
+  <div id="nt-body"></div>
+ </section>
+
+ <section id="v-more" class="view" hidden>
+  <div class="head"><h1>Ещё</h1></div>
+  <div class="more-list">
+   <a href="#notify"><b>Уведомления в Telegram</b><small>шаблон и превью сообщения о новом заказе</small></a>
+   <a href="#home"><b>Главная сайта</b><small>редактор витрины</small></a>
+   <a href="mobile-variants/"><b>Мобильные варианты</b><small>три макета, владелица ещё не выбрала</small></a>
+  </div>
+ </section>
 </main>
 <div class="modal" id="h-modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Закрыть">×</button><div id="h-form"></div></div></div>
 <div class="modal" id="k-modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Закрыть">×</button><div id="k-form"></div></div></div>
 <div class="modal" id="st-modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Закрыть">×</button><div id="st-form"></div></div></div>
+<div class="modal" id="of-modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="of-title"><button class="x" data-ofclose aria-label="Закрыть">×</button><div id="of-form"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="kat.js?v=1"></script>
-<script src="ops.js?v=1"></script><script src="home.js?v=1"></script><script src="stock.js?v=1"></script>
+<script src="ops.js?v=2"></script><script src="home.js?v=1"></script><script src="stock.js?v=1"></script><script src="answers.js?v=1"></script>
 </body></html>

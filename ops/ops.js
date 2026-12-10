@@ -13,9 +13,9 @@ var ST=[['new','Новый'],['work','В работе'],['ready','Готов'],[
 var SN={};ST.forEach(function(s){SN[s[0]]=s[1]});
 var PAY=[['card','Карта'],['erip','ЕРИП'],['qr','QR'],['cash','Наличные']];
 var PN={};PAY.forEach(function(p){PN[p[0]]=p[1]});
-var PACK=0,ENV=0,MIN_ORDER=0,DLV_MINSK=15,DLV_FREE=180; // цена уже за готовый букет; доставка 15 BYN в пределах МКАД, бесплатно от 180; за МКАД по договорённости
+var PACK=0,ENV=0,MIN_ORDER=50,DLV_MINSK=20,DLV_FREE=1e9; // ответы владелицы: доставка 20 BYN (повторная тоже 20), минимальный заказ 50 BYN; бесплатной доставки от 180 больше нет
 var LIVE0=[]; // витрина задаётся флагом live в kat.js
-var SLOTS=['09:00–12:00','12:00–15:00','15:00–18:00','18:00–21:00']; // как на сайте; ПН–СБ 9:00–21:00, ВС 10:00–21:00
+var SLOTS=['09:00–11:00','11:00–13:00','13:00–15:00','15:00–17:00','17:00–19:00','19:00–21:00']; // интервал доставки 2 часа (ответ владелицы)
 var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Не хватает места в браузере (фото слишком большое?)');return false}}};
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
 function img(u){return /^(data:|https?:|\/)/.test(u)?u:BASE+u}
@@ -35,7 +35,7 @@ function applyRole(){
  document.querySelectorAll('.tabs a').forEach(function(a){
   var t=a.dataset.t;a.hidden=!own&&t!='orders';
  });
- if(!own){var h=location.hash.replace('#','')||'orders';if(h.indexOf('orders')!=0&&h.indexOf('order/')!=0)location.hash='orders'}
+ if(!own){var h=location.hash.replace('#','')||'orders';if(h.indexOf('orders')!=0&&h.indexOf('order/')!=0&&h.indexOf('courier')!=0&&h.indexOf('clients')!=0&&h.indexOf('notify')!=0&&h.indexOf('more')!=0)location.hash='orders'}
 }
 
 /* ---------- Каталог: правки поверх MF_KAT (букеты витрины) ---------- */
@@ -94,7 +94,7 @@ function netBadge(p){var x=calcUnit(p,p.price);if(!buyOf(p.id)&&!(costDB().it[p.
 
 /* ---------- Заказы (ДЕМО v4 под реальный каталог) ---------- */
 function day(o,h,m){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+o);d.setHours(h,m||0);return d.getTime()}
-function slotAt(h){return h<12?SLOTS[0]:h<15?SLOTS[1]:h<18?SLOTS[2]:SLOTS[3]}
+function slotAt(h){var i=Math.floor((h-9)/2);i=Math.max(0,Math.min(SLOTS.length-1,i));return SLOTS[i]}
 function demo(){var n=Date.now(),H=3600e3,P='Минск, Ольшевского, 13';return[
  {id:'1048',st:'new',at:n-.4*H,name:'Алина Ковалёва',phone:'+375 29 611-24-08',mode:'dlv',recipName:'Мария Ковалёва',recipPhone:'+375 29 611-24-08',addr:'Минск, ул. Сурганова 47, кв. 12',zone:'minsk',anon:false,when:day(0,15),slot:slotAt(15),items:[{id:'nezhnost-v-rozovom',q:1}],pack:0,env:0,dlv:DLV_MINSK,card:'С днём рождения, мама!',pay:'card',note:'Позвонить получателю за 30 минут'},
  {id:'1047',st:'work',at:n-2*H,name:'Дмитрий Лис',phone:'+375 33 302-77-15',mode:'self',recipName:'',recipPhone:'',addr:P,zone:'pickup',anon:false,when:day(0,13),slot:slotAt(13),items:[{id:'francuzskij-shelk',q:1}],pack:0,env:0,dlv:0,card:'',pay:'cash',note:'Самовывоз, Ольшевского, 13'},
@@ -106,7 +106,7 @@ function demo(){var n=Date.now(),H=3600e3,P='Минск, Ольшевского,
  {id:'1041',st:'cancel',at:n-30*H,name:'Наталья Скорик',phone:'+375 44 512-38-02',mode:'dlv',recipName:'Наталья',recipPhone:'+375 44 512-38-02',addr:'Минск, ул. Немига 3',zone:'minsk',anon:false,when:day(-1,16),slot:slotAt(16),items:[{id:'belaya-svezhest',q:1}],pack:0,env:0,dlv:DLV_MINSK,card:'',pay:'card',note:'Клиент перенёс на другую дату'},
  {id:'1040',st:'done',at:n-48*H,name:'Анна Гордей',phone:'+375 29 380-14-55',mode:'dlv',recipName:'Анна Гордей',recipPhone:'+375 29 380-14-55',addr:'Минск, ул. Ленина 8',zone:'minsk',anon:false,when:day(-2,14),slot:slotAt(14),items:[{id:'rozovaya-mechta',q:1}],pack:0,env:0,dlv:DLV_MINSK,card:'',pay:'erip',note:''}
 ].map(function(o){o.hist=[{st:'new',t:o.at}];if(o.st!='new')o.hist.push({st:o.st,t:Math.min(Date.now(),o.at+H)});return o})}
-function demoHist(){var seed=7,R=function(){seed=(seed*16807)%2147483647;return seed/2147483647},ids=KAT.map(function(x){return x.id}),N=['Ирина','Павел','Юлия','Артём','Светлана','Максим','Виктория','Олег','Дарья','Никита'],L=[],num=1039;
+function demoHist(){var seed=7,R=function(){seed=(seed*16807)%2147483647;return seed/2147483647},ids=KAT.filter(function(x){return x.c!='Допы'&&x.live!==false}).map(function(x){return x.id}),N=['Ирина','Павел','Юлия','Артём','Светлана','Максим','Виктория','Олег','Дарья','Никита'],L=[],num=1039;
  for(var d=1;d<=45;d++){var k=1+Math.floor(R()*3);for(var j=0;j<k;j++){var at=day(-d,9+Math.floor(R()*10),Math.floor(R()*60)),id=ids[Math.floor(R()*ids.length)],p=KAT.filter(function(x){return x.id==id})[0],q=p&&p.qs?p.qs[Math.floor(R()*p.qs.length)]:1,pot=isPot(p);
   var dl=R()<.55,st=R()<.1?'cancel':'done',sub=unitPrice(p)*q,pack=0,out=dl&&R()<.12,dlv=(!dl||out)?0:(sub>=DLV_FREE?0:DLV_MINSK);
   L.push({id:String(num--),st:st,at:at,name:N[Math.floor(R()*N.length)],phone:'+375 29 000-00-00',mode:dl?'dlv':'self',recipName:'',recipPhone:'',addr:dl?(out?'за МКАД, по договорённости':'Минск'):'Минск, Ольшевского, 13',zone:dl?(out?'out':'minsk'):'pickup',anon:false,when:at+4*3600e3,slot:'—',items:[{id:id,q:q}],pack:pack,env:0,dlv:dlv,card:'',pay:PAY[Math.floor(R()*4)][0],note:'',hist:[{st:'new',t:at},{st:st,t:at+3600e3}]})}}
@@ -115,10 +115,24 @@ var orders=LS.get('mf_ops_orders_v4',null);if(!orders){orders=demo().concat(demo
 orders.forEach(function(o){if(o.st=='ship')o.st='ready';if(o.pack==null)o.pack=0;if(o.env==null)o.env=0;if(!o.pay)o.pay='card';
  if(o.items)o.items.forEach(function(it){delete it.s;if(!it.q)it.q=1})});
 function saveO(){LS.set('mf_ops_orders_v4',orders)}
+/* стартовый каталог владелицы: старые демо-букеты в сохранённых заказах → новые позиции */
+var OLD_KAT={'nezhnost-v-rozovom':'sbornij-200','francuzskij-shelk':'sbornij-200','klassika-strasti':'hrizantema-diantus','utrennij-sad':'hrizantema-diantus','persikovoe-oblako':'alstromeriya-15','rozovyj-zefir':'alstromeriya-15','belaya-svezhest':'alstromeriya-15','persikovyj-shepot':'sbornij-200','vanilnyj-krem':'sbornij-200','rozovaya-mechta':'alstromeriya-15'};
+var SRC=[['site','Сайт'],['direct','Instagram Direct'],['phone','Телефон'],['other','Другое']];
+var SRCN={};SRC.forEach(function(x){SRCN[x[0]]=x[1]});
+var DEMO_SRC={'1048':'direct','1047':'phone','1046':'site','1045':'direct','1044':'phone','1043':'direct','1042':'phone','1041':'site','1040':'other'};
+(function(){var ids0=['hrizantema-diantus','sbornij-200','alstromeriya-15'];
+ var ch=false,srcs=['direct','phone','direct','phone','site','other'];
+ orders.forEach(function(o,i){
+  (o.items||[]).forEach(function(it){if(OLD_KAT[it.id]){it.id=OLD_KAT[it.id];ch=true}});
+  if(!o.source){o.source=DEMO_SRC[o.id]||srcs[i%srcs.length];ch=true};
+  if(+o.id<=1039&&ids0.length)(o.items||[]).forEach(function(it){if(String(it.id).indexOf('dop-')==0){it.id=ids0[(+o.id)%ids0.length];ch=true}})
+ });
+ if(ch)saveO()})();
+
 function line(it){var p=prod(it.id)||{n:it.id,ph:[],price:0,_pot:false},unit=p.price,q=it.q||1,sum=unit*q,un=p.u||'шт.';
  return{p:p,label:q+' '+un+' × '+money(unit)+' BYN',sum:sum,qty:q,unit:unit}}
-function goodsSum(o){return o.items.reduce(function(a,it){return a+line(it).sum},0)}
-function total(o){return goodsSum(o)+(o.pack||0)+(o.env||0)+(o.dlv||0)}
+function goodsSum(o){return (o.items||[]).reduce(function(a,it){return a+line(it).sum},0)}
+function total(o){if(o.sumManual!=null&&o.sumManual!=='')return +o.sumManual;return goodsSum(o)+(o.pack||0)+(o.env||0)+(o.dlv||0)}
 function underMin(o){return goodsSum(o)<MIN_ORDER}
 function fmtD(t){var d=new Date(t),t0=new Date();t0.setHours(0,0,0,0);var df=Math.round((new Date(d).setHours(0,0,0,0)-t0)/864e5);
  return df==0?'Сегодня':df==1?'Завтра':df==-1?'Вчера':d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
@@ -153,8 +167,8 @@ function renderCard(){var o=orders.filter(function(x){return x.id==sel})[0],c=$(
  var extras='';
  if(o.pack)extras+='<div class="tot"><span>Упаковка букета</span><span>'+money(o.pack)+'</span></div>';
  if(o.env)extras+='<div class="tot"><span>Конверт для денег</span><span>'+money(o.env)+'</span></div>';
- if(o.mode=='dlv'){var dlvN=o.zone=='out'?' (за МКАД, по договорённости)':(o.dlv? ' (в пределах МКАД)':' (бесплатно от '+DLV_FREE+' BYN)');extras+='<div class="tot"><span>Доставка'+dlvN+'</span><span>'+(o.zone=='out'&&!o.dlv?'по согласованию':money(o.dlv||0))+'</span></div>'}
- c.innerHTML='<button class="btn ghost sm back" data-back>← К списку</button><h2>Заказ №'+o.id+'</h2><div class="meta">Оформлен '+fmtT(o.at)+' · '+stb(o.st)+' · '+esc(PN[o.pay]||o.pay)+'</div>'+
+ if(o.mode=='dlv'){var dlvN=o.zone=='out'?' (за МКАД, по договорённости)':(o.dlv?'':' (не включена)');extras+='<div class="tot"><span>Доставка'+dlvN+'</span><span>'+(o.zone=='out'&&!o.dlv?'по согласованию':money(o.dlv||0))+'</span></div>'}
+ c.innerHTML='<button class="btn ghost sm back" data-back>← К списку</button><h2>Заказ №'+o.id+'</h2><div class="meta">Оформлен '+fmtT(o.at)+' · '+stb(o.st)+(o.pay?' · '+esc(PN[o.pay]||o.pay):'')+'</div>'+
  (o.st=='cancel'?'<div class="sad">🥀 Заказ отменён'+(o.note?' — '+esc(o.note):'')+'</div>':'')+
  (underMin(o)?'<div class="warn">⚠ Сумма товаров '+money(goodsSum(o))+' BYN — меньше минимума '+MIN_ORDER+' BYN</div>':'')+
  '<div class="blk"><h3>Получение</h3><div class="pick">'+fmtD(o.when)+', '+esc(o.slot)+'<small>'+esc(zoneLbl(o))+(o.anon?' · анонимно':'')+' · '+esc(o.addr)+'</small></div></div>'+
@@ -164,7 +178,7 @@ function renderCard(){var o=orders.filter(function(x){return x.id==sel})[0],c=$(
  extras+'<div class="tot big"><span>Итого</span><span>'+money(total(o))+' BYN</span></div></div>'+
  (o.card||o.note?'<div class="blk"><h3>Пожелания</h3>'+(o.card?'<div class="note">Открытка (бесплатно): «'+esc(o.card)+'»</div>':'')+(o.note?'<div class="note" style="margin-top:6px">'+esc(o.note)+'</div>':'')+'</div>':'')+
  '<div class="blk"><h3>Статус</h3><div class="stsel">'+ST.map(function(s){return '<button data-st="'+s[0]+'" class="'+(o.st==s[0]?'on':'')+'" style="--c:var(--s-'+s[0]+')">'+s[1]+'</button>'}).join('')+'</div></div>'+
- '<div class="blk"><h3>История</h3><ul class="hist">'+o.hist.slice().reverse().map(function(h){return '<li>'+fmtT(h.t)+' — '+SN[h.st]+'</li>'}).join('')+'</ul></div>'}
+ '<div class="blk"><h3>История</h3><ul class="hist">'+o.hist.slice().reverse().map(function(h){return '<li>'+fmtT(h.t)+' — '+SN[h.st]+'</li>'}).join('')+'</ul></div>';if(window.OPS_EXT&&OPS_EXT.decorateCard)OPS_EXT.decorateCard(o,c)}
 function renderOrders(){renderFilters();renderList();renderCard()}
 $('#o-filters').onclick=function(e){var b=e.target.closest('[data-f]');if(!b)return;fil=b.dataset.f;LS.set('mf_ops_fil',fil);renderOrders()};
 $('#o-dates').onclick=function(e){var b=e.target.closest('[data-df]');if(!b)return;dfil=b.dataset.df;LS.set('mf_ops_dfil',dfil);renderOrders()};
@@ -181,7 +195,7 @@ function renderKat(){var q=($('#k-q').value||'').toLowerCase();
  var L=KAT.map(function(x){return prod(x.id)}).filter(function(p){return (kLive!='live'||p.live)&&(!q||(p.n+' '+p.c+' '+(p.h||'')).toLowerCase().indexOf(q)>=0)});
  $('#k-live').querySelectorAll('[data-live]').forEach(function(b){b.classList.toggle('on',b.dataset.live==kLive)});
  $('#k-grid').innerHTML=L.map(function(p){
-  return '<div class="prod'+(p.live?'':' dim')+'"><div class="ph" style="background-image:url(\''+esc(img(p.ph[0]))+'\')"><span class="tag">'+esc(p.c)+'</span>'+(p.live?'<span class="live">на сайте</span>':'<span class="off">скрыт</span>')+(p._ed?'<span class="ed">ИЗМЕНЁН</span>':'')+'</div><div class="bd"><h3>'+esc(p.n)+'</h3><div class="pr">'+money(p.price)+' BYN <small>/ '+(p.u||'шт.')+(p.h?' · '+esc(p.h):'')+'</small></div><p>'+esc(p.d)+'</p>'+(p._pot?'':'<div class="mut" style="font-size:12px;margin-bottom:6px">памятка: '+careLbl(careOf(p))+'</div>')+netBadge(p)+(window.OPS_STOCK&&OPS_STOCK.hint?OPS_STOCK.hint(p):'')+(isOwner()?'<div class="act"><button class="btn ghost sm" data-ed="'+p.id+'">Редактировать</button></div>':'')+'</div></div>'}).join('')||'<div class="empty">Нет позиций</div>'}
+  return '<div class="prod'+(p.live?'':' dim')+'"><div class="ph" style="background-image:url(\''+esc(img(p.ph[0]))+'\')"><span class="tag">'+esc(p.c)+'</span>'+(p.live?'<span class="live">на сайте</span>':'<span class="off">скрыт</span>')+(p._ed?'<span class="ed">ИЗМЕНЁН</span>':'')+'</div><div class="bd"><h3>'+esc(p.n)+'</h3><div class="pr">'+(p.priceNote?esc(p.priceNote):money(p.price)+' BYN')+' <small>/ '+(p.u||'шт.')+(p.h?' · '+esc(p.h):'')+'</small></div><p>'+esc(p.d)+'</p>'+(p._pot?'':'<div class="mut" style="font-size:12px;margin-bottom:6px">памятка: '+careLbl(careOf(p))+'</div>')+netBadge(p)+(window.OPS_STOCK&&OPS_STOCK.hint?OPS_STOCK.hint(p):'')+(isOwner()?'<div class="act"><button class="btn ghost sm" data-ed="'+p.id+'">Редактировать</button></div>':'')+'</div></div>'}).join('')||'<div class="empty">Нет позиций</div>'}
 var cur=null,curPh=null;
 function openEd(id){if(!isOwner())return;var p=prod(id);cur=id;curPh=(p.ph||[]).slice();var m=$('#k-modal');m.hidden=false;var cg=careOf(p);
  $('#k-form').innerHTML='<form class="f"><h2>'+esc(p.n)+'</h2><div><div class="main" id="f-main"></div><div class="thumbs" id="f-th"></div>'+
@@ -334,8 +348,8 @@ function renderStats(){var A=agg(per),P=agg(per,per),pl=per==1?'вчера':'п�
  h+='<div class="panel"><h3>Доставка / самовывоз</h3><div class="split2"><i style="width:'+pd+'%"></i></div><div class="lg"><span><b class="c1"></b>Доставка '+dl+'</span><span><b class="c2"></b>Самовывоз '+sf+'</span></div></div>';
  var tp={};A.ok.forEach(function(o){o.items.forEach(function(it){var l=line(it),k=it.id;tp[k]=tp[k]||{p:l.p,n:0,v:0};tp[k].n+=it.q||1;tp[k].v+=l.sum})});
  var T=Object.keys(tp).map(function(k){return tp[k]}).sort(function(a,b){return b.v-a.v}).slice(0,5),tm=T.length?T[0].v:1;
- h+='<div class="panel wide"><h3>Топ товаров</h3>'+(T.length?T.map(function(t,i){return '<div class="tp"><span class="nn">'+(i+1)+'</span><img src="'+esc(img((t.p.ph||[])[0]||''))+'" alt=""><div><div>'+esc(t.p.n)+' <small>· '+t.n+' шт.</small></div><i><b style="width:'+(t.v/tm*100)+'%"></b></i></div><em>'+money(Math.round(t.v))+' BYN</em></div>'}).join(''):'<div class="k">Нет продаж</div>')+'</div></div>';
- $('#s-body').innerHTML=h}
+ h+='<div class="panel wide"><h3>Популярные букеты</h3>'+(T.length?T.map(function(t,i){return '<div class="tp"><span class="nn">'+(i+1)+'</span><img src="'+esc(img((t.p.ph||[])[0]||''))+'" alt=""><div><div>'+esc(t.p.n)+' <small>· '+t.n+' шт.</small></div><i><b style="width:'+(t.v/tm*100)+'%"></b></i></div><em>'+money(Math.round(t.v))+' BYN</em></div>'}).join(''):'<div class="k">Нет продаж</div>')+'</div></div>';
+ $('#s-body').innerHTML=h;if(window.OPS_EXT&&OPS_EXT.afterStats)OPS_EXT.afterStats()}
 /* день из диаграммы: список заказов, созданных в этот день */
 var sd=null;
 function dayBox(a){if(a==null)return '';var L=orders.filter(function(o){return o.at>=a&&o.at<a+864e5}).sort(function(x,y){return x.at-y.at}),ok=L.filter(function(o){return o.st!='cancel'}),rv=ok.reduce(function(s,o){return s+total(o)},0);
@@ -347,14 +361,15 @@ function statsSub(h){var c=h=='stats/cost';$('#s-m').hidden=c;$('#s-c').hidden=!
 
 /* ---------- Роутинг + роль ---------- */
 window.OPS={$:$,esc:esc,toast:toast,img:img,prod:prod,KAT:KAT,LS:LS,dl:dl,shrink:shrink,basePrice:function(p){return prod(p.id).price},BASE:BASE,role:role,isOwner:isOwner,
- money:money,m0:m0,num:num,uid:uid,fmtT:fmtT,buyOf:buyOf,orders:orders,saveO:saveO,renderOrders:renderOrders,renderKat:renderKat}; /* склад читает заказы и закуп */
-function route(){$('#k-modal').hidden=true;if(window.OPS_HOME)OPS_HOME.close();if($('#st-modal'))$('#st-modal').hidden=true;applyRole();
- var h=location.hash.replace('#','')||'orders',t=h.indexOf('catalog')==0?'catalog':h.indexOf('stats')==0?'stats':h.indexOf('home')==0?'home':h.indexOf('stock')==0?'stock':'orders';
- if(!isOwner()&&t!='orders'){location.hash='orders';return}
+ money:money,m0:m0,num:num,uid:uid,fmtT:fmtT,buyOf:buyOf,orders:orders,saveO:saveO,renderOrders:renderOrders,renderKat:renderKat,total:total,goodsSum:goodsSum,ST:ST,SN:SN,SRC:SRC,SRCN:SRCN,SLOTS:SLOTS,DLV:DLV_MINSK,MIN_ORDER:MIN_ORDER,fmtD:fmtD,dayKey:dayKey,stb:stb,zoneLbl:zoneLbl}; /* склад читает заказы и закуп */
+function route(){$('#k-modal').hidden=true;if($('#of-modal'))$('#of-modal').hidden=true;if(window.OPS_HOME)OPS_HOME.close();if($('#st-modal'))$('#st-modal').hidden=true;applyRole();
+ var h=location.hash.replace('#','')||'orders',t=h.indexOf('catalog')==0?'catalog':h.indexOf('stats')==0?'stats':h.indexOf('home')==0?'home':h.indexOf('stock')==0?'stock':h.indexOf('courier')==0?'courier':h.indexOf('clients')==0?'clients':h.indexOf('notify')==0?'notify':h.indexOf('more')==0?'more':'orders';
+ if(!isOwner()&&t!='orders'&&t!='courier'&&t!='clients'&&t!='notify'&&t!='more'){location.hash='orders';return}
  document.querySelectorAll('.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.t==t)});
  $('#v-orders').hidden=t!='orders';$('#v-catalog').hidden=t!='catalog';$('#v-stats').hidden=t!='stats';$('#v-home').hidden=t!='home';
  if($('#v-stock'))$('#v-stock').hidden=t!='stock'; /* вкладка склада */
- sel=h.indexOf('order/')==0?h.slice(6):null;if(t=='orders')renderOrders();else{document.body.classList.remove('card-open');t=='stats'?statsSub(h):t=='home'?(window.OPS_HOME&&OPS_HOME.render()):t=='stock'?(window.OPS_STOCK&&OPS_STOCK.render(h)):renderKat()}}
+ ['courier','clients','notify','more'].forEach(function(k){var v=$('#v-'+k);if(v)v.hidden=t!=k});
+ sel=h.indexOf('order/')==0?h.slice(6):null;if(t=='orders')renderOrders();else{document.body.classList.remove('card-open');t=='stats'?statsSub(h):t=='home'?(window.OPS_HOME&&OPS_HOME.render()):t=='stock'?(window.OPS_STOCK&&OPS_STOCK.render(h)):(t=='courier'||t=='clients'||t=='notify'||t=='more')?(window.OPS_EXT&&OPS_EXT.render(t)):renderKat()}}
 window.addEventListener('hashchange',route);
 $('#role-sw').onclick=function(e){var b=e.target.closest('[data-role]');if(!b)return;LS.set('mf_ops_role',b.dataset.role);toast(b.dataset.role=='owner'?'Роль: владелец':'Роль: флорист (только заказы)');route()};
 if(!KAT.length){toast('Каталог не загрузился — проверьте kat.js');console.warn('MF_KAT empty — проверьте ops/kat.js')}
