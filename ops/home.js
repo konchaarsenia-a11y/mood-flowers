@@ -5,13 +5,13 @@
 var O=window.OPS;if(!O)return;var $=O.$,esc=O.esc,LS=O.LS,K='mf_ops_home',KAT=O.KAT;
 var DEF={
  hero:{eyebrow:'цветочная мастерская',h:'Букеты с настроением и доставкой по Минску',t:'Собираем авторские букеты из свежих цветов к любому поводу: день рождения, свидание, «просто так». Выберите букет, дату и время, остальное сделаем мы.',img:'img/ig/post3_osen.jpg',btns:[{n:'Выбрать букет',href:'catalog.html'},{n:'Свадьба и предзаказ',href:'#wedding'}]},
- featured:{title:'Каталог букетов',sub:'Актуальные букеты, цены указаны за готовую композицию',ids:['nezhnost-v-rozovom','persikovoe-oblako','rozovyj-zefir','belaya-svezhest']},
+ featured:{title:'Каталог букетов',sub:'Актуальные букеты, цены указаны за готовую композицию',ids:['hrizantema-diantus','sbornij-200','alstromeriya-15']},
  feats:[
   {id:'wedding',n:'Свадебный сезон',t:'Букет невесты, бутоньерки и флористика для вашего дня.',img:'img/ig/post6_svadebny_sezon.jpg',btn:'Обсудить свадьбу',order:'Свадебная флористика (консультация)',on:true},
   {id:'bridal',n:'Букет невесты',t:'Белая эустома, зелень и мягкий свет — собираем букет и оформление под ваш день.',img:'img/ig/post5_svadba_reel.jpg',btn:'Обсудить букет',order:'Букет невесты (консультация)',on:true},
   {id:'season',n:'Ноты осени',t:'Сезонные композиции и корзины в тёплых осенних оттенках.',img:'img/ig/post4_noty_oseni.jpg',btn:'Заказать',order:'Осенняя композиция',on:true}
  ],
- delivery:{title:'Доставка',text:'Доставка 15 BYN в пределах МКАД. Осуществляется в удобное вам время. Бесплатная доставка при заказе на сумму от 180 BYN.',pickup:'Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00'}
+ delivery:{title:'Доставка',text:'Доставка 20 BYN, интервал 2 часа. Минимальный заказ — 50 BYN.',pickup:'Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00'}
 };
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function tx(r,s){var e=r&&r.querySelector(s);return e?e.textContent.trim():''}

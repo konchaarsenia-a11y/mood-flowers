@@ -1,15 +1,49 @@
 const BOUQUETS = [
-  ["dm_photo_1", "Нежность в розовом", "Пионовидные розы, гвоздики, хризантемы и эустома в розовой упаковке", 130],
-  ["dm_photo_2", "Персиковое облако", "Белые хризантемы, персиковые гвоздики и альстромерии", 70],
-  ["dm_photo_3", "Розовый зефир", "Розовые гвоздики и белые хризантемы", 65],
-  ["dm_photo_4", "Белая свежесть", "Белые хризантемы-помпоны и альстромерии", 90],
-  ["dm_photo_5", "Классика страсти", "Красные розы в крафтовой упаковке", 100],
-  ["dm_photo_6", "Утренний сад", "Белые хризантемы и розовые альстромерии", 100],
-  ["dm_photo_7", "Французский шёлк", "Пудровые французские розы в крафте", 115],
-  ["dm_photo_8", "Персиковый шёпот", "Пионовидные розы с эвкалиптом в кремовой упаковке", 70],
-  ["dm_photo_9", "Ванильный крем", "Кремовые розы, гвоздики, хризантемы и эвкалипт", 80],
-  ["dm_photo_10", "Розовая мечта", "Пионовидные розы, хризантемы и эвкалипт", 70]
+  // Стартовые позиции владелицы (ответы от 7 дек. 2026). Названия временные.
+  {
+    id: "start-chrys-dianthus",
+    img: "img/bouquets/photo-pending.jpg", // исходное фото владелицы не найдено на диске
+    n: "Бело-розовый букет",
+    tempName: true,
+    d: "Хризантема — 5 шт., диантус — 6 шт.",
+    price: 100,
+    live: true
+  },
+  {
+    id: "start-mix-200",
+    img: "img/bouquets/photo-pending.jpg",
+    n: "Сборный букет",
+    tempName: true,
+    d: "Альстромерия — 7 шт., хризантема шариковая — 3 шт., кустовая роза — 5 шт., леукадендрон — 2 шт., эвкалипт — 5 шт.",
+    price: 200,
+    live: true
+  },
+  {
+    id: "start-alstro-130",
+    img: "img/bouquets/photo-pending.jpg",
+    n: "Букет из альстромерий",
+    tempName: true,
+    d: "Альстромерия — 15 шт.",
+    price: 130,
+    live: true
+  },
+  // Позиции из макета: оставлены в данных, скрыты при запуске (live: false).
+  { id: "nezhnost-v-rozovom", img: "img/ig/dm_photo_1.jpg", n: "Нежность в розовом", d: "Пионовидные розы, гвоздики, хризантемы и эустома в розовой упаковке", price: 130, live: false },
+  { id: "persikovoe-oblako", img: "img/ig/dm_photo_2.jpg", n: "Персиковое облако", d: "Белые хризантемы, персиковые гвоздики и альстромерии", price: 70, live: false },
+  { id: "rozovyj-zefir", img: "img/ig/dm_photo_3.jpg", n: "Розовый зефир", d: "Розовые гвоздики и белые хризантемы", price: 65, live: false },
+  { id: "belaya-svezhest", img: "img/ig/dm_photo_4.jpg", n: "Белая свежесть", d: "Белые хризантемы-помпоны и альстромерии", price: 90, live: false },
+  { id: "klassika-strasti", img: "img/ig/dm_photo_5.jpg", n: "Классика страсти", d: "Красные розы в крафтовой упаковке", price: 100, live: false },
+  { id: "utrennij-sad", img: "img/ig/dm_photo_6.jpg", n: "Утренний сад", d: "Белые хризантемы и розовые альстромерии", price: 100, live: false },
+  { id: "francuzskij-shelk", img: "img/ig/dm_photo_7.jpg", n: "Французский шёлк", d: "Пудровые французские розы в крафте", price: 115, live: false },
+  { id: "persikovyj-shepot", img: "img/ig/dm_photo_8.jpg", n: "Персиковый шёпот", d: "Пионовидные розы с эвкалиптом в кремовой упаковке", price: 70, live: false },
+  { id: "vanilnyj-krem", img: "img/ig/dm_photo_9.jpg", n: "Ванильный крем", d: "Кремовые розы, гвоздики, хризантемы и эвкалипт", price: 80, live: false },
+  { id: "rozovaya-mechta", img: "img/ig/dm_photo_10.jpg", n: "Розовая мечта", d: "Пионовидные розы, хризантемы и эвкалипт", price: 70, live: false }
 ];
+
+function liveBouquets() {
+  return BOUQUETS.filter((bouquet) => bouquet.live);
+}
+
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -22,11 +56,11 @@ function esc(value) {
 }
 
 function cardHTML(bouquet) {
-  const order = bouquet[1] + " — " + bouquet[3] + " BYN";
-  return '<div class="card" data-p="' + bouquet[3] + '">' +
-    '<div class="ph"><img loading="lazy" src="img/ig/' + bouquet[0] + '.jpg" alt="' + esc(bouquet[1]) + '"></div>' +
-    '<div class="b"><h3>' + esc(bouquet[1]) + '</h3><div class="d">' + esc(bouquet[2]) + '</div>' +
-    '<div class="pr">' + bouquet[3] + ' BYN</div>' +
+  const order = bouquet.n + " — " + bouquet.price + " BYN";
+  return '<div class="card" data-p="' + bouquet.price + '" data-id="' + esc(bouquet.id || "") + '">' +
+    '<div class="ph"><img loading="lazy" src="' + esc(bouquet.img) + '" alt="' + esc(bouquet.n) + '"></div>' +
+    '<div class="b"><h3>' + esc(bouquet.n) + '</h3><div class="d">' + esc(bouquet.d || "") + '</div>' +
+    '<div class="pr">' + bouquet.price + ' BYN</div>' +
     '<button class="btn" type="button" data-order="' + esc(order) + '">Заказать</button></div></div>';
 }
 
@@ -63,10 +97,10 @@ function matchesFilter(price, filter) {
 }
 
 function catalogList() {
-  let list = BOUQUETS.map((bouquet, index) => ({ bouquet, index }));
-  list = list.filter((item) => matchesFilter(item.bouquet[3], currentFilter));
-  if (currentSort === "asc") list.sort((a, b) => a.bouquet[3] - b.bouquet[3] || a.index - b.index);
-  if (currentSort === "desc") list.sort((a, b) => b.bouquet[3] - a.bouquet[3] || a.index - b.index);
+  let list = liveBouquets().map((bouquet, index) => ({ bouquet, index }));
+  list = list.filter((item) => matchesFilter(item.bouquet.price, currentFilter));
+  if (currentSort === "asc") list.sort((a, b) => a.bouquet.price - b.bouquet.price || a.index - b.index);
+  if (currentSort === "desc") list.sort((a, b) => b.bouquet.price - a.bouquet.price || a.index - b.index);
   return list.map((item) => item.bouquet);
 }
 
@@ -75,8 +109,8 @@ function initCatalog() {
   if (!grid) return;
   const filters = document.getElementById("f");
   if (!filters) {
-    const limit = +(grid.dataset.limit || 4);
-    renderCards(BOUQUETS.slice(0, limit), grid);
+    const limit = +(grid.dataset.limit || 3);
+    renderCards(liveBouquets().slice(0, limit), grid);
     return;
   }
   const empty = document.getElementById("empty");
@@ -144,12 +178,10 @@ function calc() {
   const delivery = pickup
     ? "самовывоз, бесплатно"
     : orderForm.zone.value === "out"
-      ? "за МКАД — по согласованию с менеджером"
-      : price >= 180
-        ? "бесплатно (заказ от 180 BYN)"
-        : "15 BYN";
+      ? "за МКАД — Яндекс Доставка или свой курьер, стоимость по согласованию"
+      : "20 BYN";
   const total = price && !pickup && orderForm.zone.value === "in"
-    ? "<br>Итого: <b>" + (price + (price >= 180 ? 0 : 15)) + " BYN</b>"
+    ? "<br>Итого: <b>" + (price + 20) + " BYN</b>"
     : "";
   document.getElementById("sum").innerHTML = (price ? "Букет: <b>" + price + " BYN</b><br>" : "") + "Доставка: <b>" + delivery + "</b>" + total;
 }

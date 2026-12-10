@@ -10,6 +10,17 @@
   <meta name="theme-color" content="#5C6B52">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <!-- Яндекс Метрика: заготовка. Раскомментировать и подставить номер счётчика вместо METRIKA_ID.
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(METRIKA_ID, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/METRIKA_ID" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  -->
 </head>
 <body>
 <header>
@@ -57,7 +68,7 @@
   <div class="wrap">
     <div class="logo"><img src="img/ig/logo.png" alt="Flowers Mood"><span class="logo-text"><span class="logo-name">Flowers Mood</span><span class="logo-sub">цветочная мастерская</span></span></div>
     <div class="cols">
-      <div>Instagram: <a href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">@mood_flowers_minsk</a><br><br>Самовывоз: Ольшевского, 13<br>ПН–СБ 9:00–21:00<br>ВС 10:00–21:00</div>
+      <div>Instagram: <a href="https://www.instagram.com/mood_flowers_minsk/" target="_blank" rel="noopener">@mood_flowers_minsk</a><br><br>Самовывоз: Ольшевского, 13<br>ПН–СБ 9:00–21:00<br>ВС 10:00–21:00<br><br><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><a href="tel:+375293757817">+375 29 375-78-17</a><div class="ct"><a href="https://t.me/+375293757817" target="_blank">Telegram</a><a href="viber://chat?number=%2B375293757817">Viber</a><a href="https://wa.me/375293757817" target="_blank">WhatsApp</a></div></div>
       <div><a href="tel:+375445940149">+375 44 594-01-49</a><div class="ct"><a href="https://t.me/+375445940149" target="_blank">Telegram</a><a href="viber://chat?number=%2B375445940149">Viber</a><a href="https://wa.me/375445940149" target="_blank">WhatsApp</a></div></div>
     </div>
@@ -66,13 +77,21 @@
 
 <div class="modal" id="m"><div class="box"><button class="x" type="button" onclick="closeOrder()">×</button>
 <form id="form"><h3>Оформление заказа</h3>
-<label>Букет</label><input id="bq" required>
-<div class="row"><div><label>Дата</label><input type="date" id="dt" required></div><div><label>Время</label><select required><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></div></div>
+<label for="bq">Букет</label><input id="bq" required>
+<div class="row"><div><label for="dt">Дата</label><input type="date" id="dt" required></div><div><label for="tm">Время (интервал 2 часа)</label><select id="tm" required>
+<option value="">Интервал</option>
+<option>09:00–11:00</option><option>11:00–13:00</option><option>13:00–15:00</option><option>15:00–17:00</option><option>17:00–19:00</option><option>19:00–21:00</option>
+</select></div></div>
 <label>Получение</label><div class="radio"><label><input type="radio" name="dl" value="d" checked> Доставка</label><label><input type="radio" name="dl" value="p"> Самовывоз</label></div>
 <div id="zone"><label>Зона доставки</label><select name="zone"><option value="in">В пределах МКАД</option><option value="out">За пределами МКАД</option></select></div><p class="note" id="pick" style="display:none;margin-top:8px">Самовывоз: Ольшевского, 13 · ПН–СБ 9:00–21:00, ВС 10:00–21:00</p>
-<div id="addr"><label>Адрес доставки</label><input placeholder="Улица, дом, квартира"></div>
-<div class="row"><div><label>Ваше имя</label><input required></div><div><label>Телефон</label><input type="tel" required placeholder="+375"></div></div>
-<label>Текст открытки</label><textarea rows="2" placeholder="Необязательно"></textarea>
+<div id="addr"><label for="ad">Адрес доставки</label><input id="ad" placeholder="Улица, дом, квартира"></div>
+<div class="row"><div><label for="cn">Имя заказчика</label><input id="cn" required></div><div><label for="cp">Телефон заказчика</label><input id="cp" type="tel" required placeholder="+375"></div></div>
+<div class="row"><div><label for="rn">Имя получателя</label><input id="rn"></div><div><label for="rp">Телефон получателя</label><input id="rp" type="tel" required placeholder="+375"></div></div>
+<label for="card">Текст открытки</label><textarea id="card" rows="1" placeholder="Необязательно"></textarea>
+<div class="checks">
+<label class="check"><input type="checkbox" name="anon"> Анонимно</label>
+<label class="check"><input type="checkbox" name="urgent"> Срочно</label>
+</div>
 <div class="sum" id="sum"></div><button class="btn" style="width:100%;margin-top:18px">Отправить заказ</button></form>
 <div class="ok" id="ok"><div class="ic">✿</div><h3>Заказ принят, мы свяжемся с вами</h3><p class="note">Спасибо! Флорист уже видит ваш заказ.</p>
 <div class="tg">✈ Заказ мгновенно приходит в Telegram магазина (в макете симуляция, данные никуда не отправляются)</div>

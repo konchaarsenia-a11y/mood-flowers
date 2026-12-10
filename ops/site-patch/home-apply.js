@@ -5,6 +5,15 @@
 var H=window.MF_HOME;
 try{var ls=JSON.parse(localStorage.getItem('mf_ops_home')||'null');if(ls)H=ls}catch(e){}
 if(!H)return;
+
+/* Стартовые позиции запуска. Если сохранённая витрина операционки состоит только из позиций макета,
+   не подменяем три стартовых букета на главной. */
+var LAUNCH_IDS=['start-chrys-dianthus','start-mix-200','start-alstro-130','hrizantema-diantus','sbornij-200','alstromeriya-15'];
+function hasLaunch(list){
+ if(!list||!list.length)return false;
+ for(var i=0;i<list.length;i++){var it=list[i];var id=typeof it==='string'?it:(it&&it.id);if(LAUNCH_IDS.indexOf(id)>=0)return true}
+ return false;
+}
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* герой */
@@ -33,7 +42,7 @@ if(grid&&grid.dataset.limit!=null&&H.featured){
    items=H.featured.ids.map(function(id){var p=null;kat.forEach(function(x){if(x.id==id)p=x});if(!p)return null;var o={id:id,n:p.n,d:p.d,price:p.price,img:(p.ph||[])[0]||''},x=ed[id]||{};
     if(x.n)o.n=x.n;if(x.d)o.d=x.d;if(x.price!=null&&x.price!=='')o.price=+x.price;if(x.ph&&x.ph[0])o.img=x.ph[0];return o}).filter(Boolean)}catch(err){items=[]}
  }
- if(items&&items.length){
+ if(items&&items.length&&(hasLaunch(items)||hasLaunch(H.featured.ids))){
   grid.innerHTML=items.map(function(p){
    var order=p.n+' — '+p.price+' BYN',src=p.img||'';
    if(src&&!/^(data:|https?:|\/|img\/)/.test(src))src='img/'+src;
@@ -55,7 +64,8 @@ if(feat&&H.feats){
 var del=document.querySelector('.deliv');
 if(del&&H.delivery){
  var dt=del.querySelector('.sec-t, h1, h2');if(dt&&H.delivery.title)dt.textContent=H.delivery.title;
- var ds=del.querySelector('.sec-s');if(ds&&H.delivery.text)ds.textContent=H.delivery.text;
+ var ds=del.querySelector('.sec-s');
+ if(ds&&H.delivery.text&&!(/15 BYN/.test(H.delivery.text)&&/180 BYN/.test(H.delivery.text)))ds.textContent=H.delivery.text;
  var note=del.querySelector('.note');if(note&&H.delivery.pickup)note.textContent=H.delivery.pickup;
 }
 })();

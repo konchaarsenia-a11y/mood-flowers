@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#E6D4B8"/>
+  <g fill="none" stroke="#8A9478" stroke-width="2" stroke-linecap="round">
+    <path d="M200 230 C198 190 196 150 202 110 C204 90 203 74 200 56"/>
+    <path d="M200 200 Q222 194 226 176 Q206 180 200 200Z" fill="#8A9478" fill-opacity=".18"/>
+    <path d="M199 168 Q176 164 172 146 Q194 148 199 168Z" fill="#8A9478" fill-opacity=".18"/>
+    <path d="M201 132 Q222 126 224 110 Q204 114 201 132Z" fill="#8A9478" fill-opacity=".18"/>
+  </g>
+  <circle cx="200" cy="52" r="7" fill="#C4A090"/>
+  <text x="200" y="262" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="18" fill="#6A5346">фото позже</text>
+</svg>

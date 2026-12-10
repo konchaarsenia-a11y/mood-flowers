@@ -174,7 +174,7 @@ section{padding:56px 0;scroll-margin-top:80px}
 .card .ph{aspect-ratio:1;border-radius:1px;box-shadow:none}
 .card .b{padding:8px 4px 12px;text-align:center;gap:2px;display:flex;flex-direction:column}
 .card h3{font-size:16px;font-weight:600;line-height:1.2}
-.card .d{display:none}
+.card .d{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin:4px 6px 2px}
 .card .pr{font-weight:600;color:var(--wine);font-size:15px;margin:2px 0 0}
 .card > .btn{width:100%;min-height:44px;padding:10px 12px;font-size:13px;border-radius:40px;margin-top:10px}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
@@ -322,4 +322,40 @@ input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);
 @media(max-width:759px){
   section:has(.deliv), .contact-page{padding-top:28px;padding-bottom:40px}
   .deliv{padding:24px 16px}
+}
+
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.check{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:15px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+.faq{margin-top:28px}
+.faq .sec-t{margin-bottom:18px}
+.faq-list{display:grid;gap:10px}
+.faq-list details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.faq-list summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.faq-list p{color:var(--muted);padding:0 0 14px}
+.extras{margin-top:8px}
+.reviews{display:grid;gap:16px;max-width:760px;margin:0 auto}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 8px 20px rgba(63,44,34,.07)}
+.review-text{color:var(--ink);font-size:16px;line-height:1.55}
+.review-meta{margin-top:12px;color:var(--muted);font-size:14px}
+.review-meta a{color:var(--wine)}
+.privacy-page{padding-top:36px}
+.legal{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 20px 36px;box-shadow:0 8px 22px rgba(63,44,34,.07)}
+.legal h2{font-size:26px;margin:22px 0 8px;color:var(--ink)}
+.legal p{color:var(--ink);margin:8px 0}
+.legal a{color:var(--wine)}
+.reg-placeholder{background:#f3d7b0;border:2px dashed var(--rust);border-radius:14px;padding:14px 16px;color:var(--wine-deep);font-size:16px}
+
+/* align card buttons */
+.grid{align-items:stretch}
+.card{height:100%}
+.card .pola-sheet{flex:1 1 auto;display:flex;flex-direction:column}
+.card .pola-sheet .ph{flex:none}
+.card > .btn{margin-top:auto}
+
+@media(max-width:480px){
+  .modal .box{padding:18px 16px 22px}
+  .modal label{margin:8px 0 3px}
+  .modal input,.modal select,.modal textarea{padding:9px 12px}
+  .modal .box h3{font-size:26px;margin-bottom:6px}
 }
